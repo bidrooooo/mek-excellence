@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل مكاتب ومسؤولي التطوع — مؤسسة مصر الخير</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            mek: {
+              green: '#006837',
+              greenDark: '#004d28',
+              greenLight: '#e6f4ed',
+              gold: '#D97706',
+              amber: '#F59E0B',
+              goldLight: '#fef3c7',
+              bg: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      background-color: #F8FAFC;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #006837;
+      border-radius: 9999px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-only-block {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      header {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #006837 !important;
+      }
+      .print-clean-box {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      table {
+        width: 100% !important;
+        table-layout: auto !important;
+        font-size: 11px !important;
+      }
+      th, td {
+        padding: 8px 6px !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- 1. TOP HEADER -->
+  <header class="bg-gradient-to-l from-mek-greenDark via-mek-green to-emerald-800 text-white border-b-4 border-mek-amber shadow-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        
+        <!-- Brand Logo & Titles -->
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-xs text-white flex flex-col items-center justify-center shadow-md border border-white/25 border-b-2 border-b-mek-amber shrink-0">
+            <svg class="w-7 h-7 text-mek-amber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="text-[10px] font-black text-amber-200 mt-0.5 tracking-wide">مصر الخير</span>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl lg:text-2xl font-black text-white leading-snug">
+              دليل مكاتب ومسؤولي التطوع — مؤسسة مصر الخير
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100 font-semibold mt-1">
+              البوابة الموحدة للتواصل المباشر مع مسؤولي التطوع في جميع محافظات الجمهورية
+            </p>
+          </div>
+        </div>
+
+        <!-- Calm Statistical Badges -->
+        <div class="flex items-center gap-2.5 self-start md:self-center shrink-0">
+          <div class="bg-white/12 border border-white/20 backdrop-blur-xs px-4 py-2 rounded-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-white">15 مكتباً إقليمياً</span>
+          </div>
+          <div class="bg-mek-amber/20 border border-mek-amber/50 backdrop-blur-xs px-4 py-2 rounded-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-mek-amber"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-amber-100">27 محافظة</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6">
+
+    <!-- 2. FIVE QUICK-ACCESS LINK CARDS IN ONE BALANCED HORIZONTAL ROW -->
+    <section aria-label="روابط التطوع الرسمية" class="no-print">
+      <div id="quickLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. ADVANCED SEARCH & FILTER BAR ABOVE TABLE -->
+    <section aria-label="شريط البحث والتصفية" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 no-print">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+        
+        <!-- Large Text Search Input -->
+        <div class="md:col-span-5 relative">
+          <label for="searchInput" class="sr-only">ابحث باسم المكتب أو المحافظة</label>
+          <span class="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-mek-green">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="ابحث باسم المكتب أو المحافظة أو المسؤول..."
+            class="w-full bg-slate-50 hover:bg-white focus:bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-bold pr-11 pl-9 py-3 rounded-xl border border-slate-300 focus:border-mek-green focus:ring-2 focus:ring-mek-green/15 focus:outline-none transition-all"
+          />
+          <button
+            type="button"
+            id="clearInputX"
+            onclick="resetAllFilters()"
+            class="hidden absolute inset-y-0 left-2.5 my-auto w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-black items-center justify-center cursor-pointer"
+            title="مسح البحث"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Governorate Dropdown Filter (All 27 Governorates) -->
+        <div class="md:col-span-3">
+          <label for="govSelect" class="sr-only">تصفية بالمحافظة</label>
+          <select
+            id="govSelect"
+            class="w-full bg-slate-50 hover:bg-white focus:bg-white text-slate-800 text-xs sm:text-sm font-bold px-3.5 py-3 rounded-xl border border-slate-300 focus:border-mek-green focus:ring-2 focus:ring-mek-green/15 focus:outline-none transition-all cursor-pointer"
+          >
+            <option value="">تصفية بالمحافظة — جميع المحافظات (27)</option>
+          </select>
+        </div>
+
+        <!-- Office Dropdown Filter (All 15 Offices) -->
+        <div class="md:col-span-2">
+          <label for="officeSelect" class="sr-only">تصفية بالمكتب</label>
+          <select
+            id="officeSelect"
+            class="w-full bg-slate-50 hover:bg-white focus:bg-white text-slate-800 text-xs sm:text-sm font-bold px-3.5 py-3 rounded-xl border border-slate-300 focus:border-mek-green focus:ring-2 focus:ring-mek-green/15 focus:outline-none transition-all cursor-pointer"
+          >
+            <option value="">تصفية بالمكتب — الكل (15)</option>
+          </select>
+        </div>
+
+        <!-- Action Buttons: Reset & Print -->
+        <div class="md:col-span-2 flex items-center gap-2 justify-end">
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            onclick="resetAllFilters()"
+            class="hidden flex-1 md:flex-initial items-center justify-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold px-3.5 py-3 rounded-xl transition-all cursor-pointer whitespace-nowrap"
+          >
+            <span>إعادة ضبط</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-mek-green hover:bg-mek-greenDark text-white text-xs sm:text-sm font-extrabold px-4 py-3 rounded-xl shadow-xs transition-all cursor-pointer whitespace-nowrap"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>طباعة الدليل</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Status Bar -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="filterStatusText" class="font-bold text-slate-600 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-mek-green inline-block"></span>
+          <span>يعرض الدليل الكامل لجميع المكاتب الإقليمية المعتمدة (15 مكتباً تغطي 27 محافظة)</span>
+        </div>
+        <div class="text-slate-400 font-semibold hidden sm:block">
+          اضغط على أي محافظة لتصفية الجدول مباشرة
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BALANCED COMPREHENSIVE DIRECTORY TABLE -->
+    <section aria-label="الجدول الشامل لمكاتب ومسؤولي التطوع" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-clean-box">
+
+      <!-- Desktop Balanced Fixed-Layout Table -->
+      <div class="hidden lg:block overflow-x-auto custom-scroll">
+        <table class="w-full text-right border-collapse table-fixed">
+          <colgroup>
+            <col style="width: 15%;" />
+            <col style="width: 21%;" />
+            <col style="width: 28%;" />
+            <col style="width: 16%;" />
+            <col style="width: 20%;" />
+          </colgroup>
+          <thead>
+            <tr class="bg-gradient-to-l from-mek-greenDark via-mek-green to-emerald-800 text-white text-sm font-extrabold border-b-2 border-mek-amber">
+              <th class="py-4 px-5 text-right">المكتب الإقليمي</th>
+              <th class="py-4 px-5 text-right">المحافظات التابعة</th>
+              <th class="py-4 px-5 text-right">العنوان الرسمي للمقر</th>
+              <th class="py-4 px-5 text-right">مسؤول التطوع</th>
+              <th class="py-4 px-5 text-right no-print">قنوات التواصل المباشر</th>
+              <th class="py-4 px-5 text-right hidden print-only-block">بيانات التواصل</th>
+            </tr>
+          </thead>
+          <tbody id="officesTableBody" class="divide-y divide-slate-200 text-sm">
+            <!-- Rendered via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tablet & Mobile Responsive Cards View (< lg) -->
+      <div id="officesMobileCards" class="lg:hidden divide-y divide-slate-200 no-print">
+        <!-- Rendered via JS -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 font-bold no-print">
+    مؤسسة مصر الخير — قطاع التطوع | الدليل الرسمي لمكاتب التطوع ومسؤولي المحافظات بجميع أنحاء الجمهورية
+  </footer>
+
+  <!-- Floating Toast Notification -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none bg-slate-900 text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow-2xl border-r-4 border-mek-amber transition-all duration-200 z-50"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. FIVE FINALIZED READ-ONLY QUICK-ACCESS CARDS WITH SVG BANNERS
+    // =========================================================================
+    const FINAL_QUICK_LINKS = [
+      {
+        id: 'card_register',
+        title: 'التسجيل في التطوع',
+        subtitle: 'استمارة تسجيل المتطوعين الجدد',
+        url: 'http://volunteer.frappe.cloud/mek_volunteer/new',
+        accentBorder: 'border-t-mek-green',
+        bannerBg: 'from-emerald-50 via-mek-greenLight to-amber-50/70',
+        openBtnClass: 'bg-mek-green hover:bg-mek-greenDark text-white',
+        bannerSvg: `
+          <svg viewBox="0 0 220 88" class="w-full h-22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="44" r="36" fill="#006837" fill-opacity="0.08"/>
+            <rect x="62" y="11" width="96" height="66" rx="10" fill="#FFFFFF" stroke="#006837" stroke-width="2.2"/>
+            <rect x="62" y="11" width="96" height="14" rx="4" fill="#006837"/>
+            <circle cx="86" cy="43" r="10" fill="#e6f4ed" stroke="#006837" stroke-width="1.8"/>
+            <path d="M86 40C87.66 40 89 38.66 89 37C89 35.34 87.66 34 86 34C84.34 34 83 35.34 83 37C83 38.66 84.34 40 86 40Z" fill="#006837"/>
+            <path d="M80 49C80 46.5 82.5 45 86 45C89.5 45 92 46.5 92 49" stroke="#006837" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="104" y="35" width="42" height="5" rx="2.5" fill="#cbd5e1"/>
+            <rect x="104" y="45" width="32" height="5" rx="2.5" fill="#e2e8f0"/>
+            <rect x="76" y="59" width="52" height="5" rx="2.5" fill="#e2e8f0"/>
+            <circle cx="152" cy="63" r="14" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"/>
+            <path d="M146.5 63L150.2 66.7L158 58.8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'card_app',
+        title: 'أبلكيشن التطوع',
+        subtitle: 'تطبيق متطوعي مصر الخير (Android)',
+        url: 'https://play.google.com/store/apps/details?id=volunteer.mekeg.org&pcampaignid=web_share',
+        accentBorder: 'border-t-mek-gold',
+        bannerBg: 'from-amber-50 via-mek-goldLight/60 to-emerald-50/70',
+        openBtnClass: 'bg-mek-gold hover:bg-amber-700 text-white',
+        bannerSvg: `
+          <svg viewBox="0 0 220 88" class="w-full h-22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="44" r="36" fill="#D97706" fill-opacity="0.11"/>
+            <rect x="84" y="7" width="52" height="74" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <rect x="88" y="13" width="44" height="60" rx="6" fill="#FFFFFF"/>
+            <rect x="103" y="9.5" width="14" height="2" rx="1" fill="#64748b"/>
+            <rect x="93" y="19" width="34" height="14" rx="4" fill="#006837"/>
+            <circle cx="110" cy="26" r="3.5" fill="#F59E0B"/>
+            <rect x="93" y="38" width="34" height="7" rx="2.5" fill="#e6f4ed"/>
+            <rect x="93" y="48" width="34" height="7" rx="2.5" fill="#fef3c7"/>
+            <rect x="98" y="60" width="24" height="7" rx="3.5" fill="#D97706"/>
+            <g transform="translate(132, 45)">
+              <rect x="0" y="0" width="30" height="30" rx="8" fill="#FFFFFF" stroke="#e2e8f0" stroke-width="1.8"/>
+              <path d="M10 8L22 15L10 22V8Z" fill="#006837"/>
+              <path d="M10 8L16.5 15L10 22V8Z" fill="#0ea5e9"/>
+              <path d="M16.5 15L22 15L13.5 19.8L16.5 15Z" fill="#f59e0b"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 'card_whatsapp',
+        title: 'جروب واتساب المتطوعين محافظات',
+        subtitle: 'مجتمع التواصل المباشر للمتطوعين',
+        url: 'https://chat.whatsapp.com/JZliqKCJebvA22V5cjA6Uq',
+        accentBorder: 'border-t-green-600',
+        bannerBg: 'from-green-50 via-emerald-50 to-teal-50/70',
+        openBtnClass: 'bg-green-600 hover:bg-green-700 text-white',
+        bannerSvg: `
+          <svg viewBox="0 0 220 88" class="w-full h-22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="44" r="36" fill="#16a34a" fill-opacity="0.1"/>
+            <rect x="52" y="21" width="44" height="24" rx="8" fill="#FFFFFF" stroke="#86efac" stroke-width="1.8"/>
+            <rect x="59" y="28" width="28" height="4" rx="2" fill="#22c55e"/>
+            <rect x="59" y="35" width="18" height="4" rx="2" fill="#bbf7d0"/>
+            <rect x="126" y="41" width="44" height="24" rx="8" fill="#FFFFFF" stroke="#86efac" stroke-width="1.8"/>
+            <rect x="133" y="48" width="28" height="4" rx="2" fill="#006837"/>
+            <rect x="133" y="55" width="20" height="4" rx="2" fill="#bbf7d0"/>
+            <circle cx="110" cy="44" r="23" fill="#16a34a" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M110 30C102.27 30 96 36.27 96 44C96 46.46 96.64 48.87 97.86 50.99L96 58L103.26 56.09C105.31 57.21 107.63 57.8 110 57.8C117.73 57.8 124 51.53 124 43.8C124 36.07 117.73 30 110 30ZM117.3 49.8C117 50.67 115.5 51.46 114.73 51.57C114.07 51.67 113.23 51.71 112.31 51.42C108.55 50.22 106.09 46.44 105.9 46.18C105.71 45.93 104.37 44.15 104.37 42.31C104.37 40.47 105.33 39.57 105.68 39.19C106.02 38.81 106.43 38.72 106.68 38.72H107.4C107.63 38.72 107.94 38.63 108.24 39.36C108.55 40.11 109.3 41.94 109.39 42.13C109.49 42.32 109.55 42.54 109.42 42.79C109.3 43.04 108.76 43.74 108.58 43.95C108.39 44.14 108.19 44.35 108.41 44.73C108.63 45.1 109.38 46.33 110.5 47.32C111.93 48.59 113.13 48.99 113.51 49.18C113.89 49.37 114.11 49.34 114.33 49.09C114.55 48.84 115.27 47.99 115.52 47.61C115.77 47.23 116.02 47.3 116.36 47.42C116.71 47.55 118.55 48.45 118.92 48.64C119.3 48.83 119.55 48.92 119.64 49.08C119.74 49.24 119.74 49.99 117.3 49.8Z" fill="#FFFFFF"/>
+          </svg>
+        `
+      },
+      {
+        id: 'card_facebook',
+        title: 'جروب الفيسبوك للتطوع محافظات',
+        subtitle: 'المنصة الرسمية لمتطوعي المحافظات',
+        url: 'https://www.facebook.com/groups/mekvolunteers',
+        accentBorder: 'border-t-blue-700',
+        bannerBg: 'from-blue-50 via-indigo-50 to-sky-50/70',
+        openBtnClass: 'bg-blue-700 hover:bg-blue-800 text-white',
+        bannerSvg: `
+          <svg viewBox="0 0 220 88" class="w-full h-22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="44" r="36" fill="#1d4ed8" fill-opacity="0.1"/>
+            <circle cx="72" cy="41" r="9" fill="#93c5fd"/>
+            <path d="M58 60C58 54 64 51 72 51C80 51 86 54 86 60" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="148" cy="41" r="9" fill="#93c5fd"/>
+            <path d="M134 60C134 54 140 51 148 51C156 51 162 54 162 60" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="44" r="23" fill="#1d4ed8" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M113.5 58V45.5H117.7L118.3 40.6H113.5V37.5C113.5 36.1 113.9 35.1 115.9 35.1H118.5V30.7C118 30.6 116.5 30.5 114.7 30.5C111 30.5 108.4 32.8 108.4 37V40.6H104.2V45.5H108.4V58H113.5Z" fill="#FFFFFF"/>
+          </svg>
+        `
+      },
+      {
+        id: 'card_excellence',
+        title: 'صفحة ترتيب المحافظات',
+        subtitle: 'مؤشرات التميز وتصنيف المحافظات',
+        url: 'https://mek-excellence.vercel.app/',
+        accentBorder: 'border-t-mek-amber',
+        bannerBg: 'from-amber-50 via-yellow-50 to-emerald-50/70',
+        openBtnClass: 'bg-gradient-to-l from-mek-green to-mek-greenDark hover:opacity-95 text-white',
+        bannerSvg: `
+          <svg viewBox="0 0 220 88" class="w-full h-22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="44" r="36" fill="#F59E0B" fill-opacity="0.13"/>
+            <path d="M52 65L76 47L98 53L132 29L164 17" stroke="#006837" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+            <rect x="64" y="53" width="26" height="24" rx="4" fill="#cbd5e1"/>
+            <text x="77" y="69" text-anchor="middle" fill="#334155" font-size="11" font-weight="900">2</text>
+            <rect x="95" y="43" width="30" height="34" rx="5" fill="#006837"/>
+            <text x="110" y="64" text-anchor="middle" fill="#F59E0B" font-size="13" font-weight="900">1</text>
+            <rect x="130" y="57" width="26" height="20" rx="4" fill="#e2e8f0"/>
+            <text x="143" y="71" text-anchor="middle" fill="#475569" font-size="11" font-weight="900">3</text>
+            <path d="M100 15H120V24C120 29.52 115.52 34 110 34C104.48 34 100 29.52 100 24V15Z" fill="#F59E0B" stroke="#b45309" stroke-width="1.6"/>
+            <path d="M100 18H95C95 22.5 97.5 25 100 25" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M120 18H125C125 22.5 122.5 25 120 25" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <rect x="107" y="34" width="6" height="5" fill="#b45309"/>
+            <rect x="103" y="38" width="14" height="3" rx="1.5" fill="#F59E0B"/>
+          </svg>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE ACCURATE DATA FOR ALL 15 REGIONAL OFFICES (27 GOVERNORATES)
+    // =========================================================================
+    const OFFICES_DATA = [
+      {
+        num: 1,
+        officeName: 'القاهرة',
+        governorates: ['القاهرة', 'الجيزة', 'القليوبية'],
+        addresses: ['4 شارع الأهرام – ميدان النافورة – المقطم – القاهرة'],
+        coordinator: 'يوسف وجدي',
+        isTemp: false,
+        phone: '01287384102',
+        email: 'Ywagdy@mekeg.org'
+      },
+      {
+        num: 2,
+        officeName: 'الغربية',
+        governorates: ['الغربية', 'المنوفية', 'كفر الشيخ'],
+        addresses: ['طنطا: ش النحاس سابقاً (الإمام الشافعي حالياً) – عمارة مستشفى الفيروز – الدور الثاني علوي'],
+        coordinator: 'يوسف جمال',
+        isTemp: false,
+        phone: '01212670996',
+        email: 'Ygamal@mekeg.org'
+      },
+      {
+        num: 3,
+        officeName: 'الدقهلية',
+        governorates: ['الدقهلية', 'دمياط'],
+        addresses: ['المنصورة: شارع قناة السويس – أمام مساكن جديلة قبل المعسكر'],
+        coordinator: 'محمد رمضان محمد',
+        isTemp: false,
+        phone: '01212655506',
+        email: 'MOHRamadan@mekeg.org'
+      },
+      {
+        num: 4,
+        officeName: 'الإسماعيلية',
+        governorates: ['الإسماعيلية', 'بورسعيد', 'السويس', 'الشرقية'],
+        addresses: ['27 شارع خالد بن الوليد – ميدان عرابي – أعلى بنك الإسكندرية'],
+        coordinator: 'عبدالله زايد',
+        isTemp: false,
+        phone: '01205579332',
+        email: 'AFawzy@mekeg.org'
+      },
+      {
+        num: 5,
+        officeName: 'الإسكندرية',
+        governorates: ['الإسكندرية', 'البحيرة'],
+        addresses: ['20 شارع إبراهيم نصير – برج الوطنية 2 – لوران'],
+        coordinator: 'مصطفى أبو زيد',
+        isTemp: false,
+        phone: '01211333035',
+        email: 'Mabozeid@mekeg.org'
+      },
+      {
+        num: 6,
+        officeName: 'مطروح',
+        governorates: ['مطروح'],
+        addresses: ['مرسى مطروح: تقاطع شارع علم الروم مع شارع السنترال – عقار رقم 28 شقة 2'],
+        coordinator: 'طارق محمود سيد',
+        isTemp: false,
+        phone: '01287384148',
+        email: 'tmsayed@mekeg.org'
+      },
+      {
+        num: 7,
+        officeName: 'شمال سيناء',
+        governorates: ['شمال سيناء'],
+        addresses: ['العريش: شارع الفاتح – بجوار ميدان النافورة'],
+        coordinator: 'أروى زكري',
+        isTemp: false,
+        phone: '01211333622',
+        email: 'AZekry@mekeg.org'
+      },
+      {
+        num: 8,
+        officeName: 'جنوب سيناء',
+        governorates: ['جنوب سيناء'],
+        addresses: ['غير مدرج بصفحة الفروع على الموقع'],
+        coordinator: 'فاطمة أحمد عبد العزيز',
+        isTemp: false,
+        phone: '01201661423',
+        email: 'FAbdelaziz@mekeg.org'
+      },
+      {
+        num: 9,
+        officeName: 'الفيوم',
+        governorates: ['الفيوم'],
+        addresses: ['ش عباس العقاد متفرع من طريق منشأة عبد الله جورج – برج الزهور – الدور الأول علوي'],
+        coordinator: 'محمد عبد الجواد',
+        isTemp: false,
+        phone: '0121333754',
+        email: 'mabdelgwad@mekeg.org'
+      },
+      {
+        num: 10,
+        officeName: 'بني سويف',
+        governorates: ['بني سويف'],
+        addresses: ['شارع كورنيش النيل – برج النور – بجوار بنك CIB'],
+        coordinator: 'علياء توفيق',
+        isTemp: false,
+        phone: '01285555729',
+        email: 'atawfek@mekeg.org'
+      },
+      {
+        num: 11,
+        officeName: 'المنيا',
+        governorates: ['المنيا'],
+        addresses: ['72 حي شلبي – ثالث المنيا – بجوار مدرسة الراعي الصالح'],
+        coordinator: 'هشام فهيم',
+        isTemp: false,
+        phone: '01285555718',
+        email: 'hmfaheem@mekeg.org'
+      },
+      {
+        num: 12,
+        officeName: 'أسيوط',
+        governorates: ['أسيوط', 'الوادي الجديد'],
+        addresses: ['139 شارع جامعة الأزهر – برج المصطفى – شقة 301 (الدور الثالث العلوي)'],
+        coordinator: 'محمد حسن عبد الكريم',
+        isTemp: false,
+        phone: '01287384089',
+        email: 'Mhabdelkarem@mekeg.org'
+      },
+      {
+        num: 13,
+        officeName: 'سوهاج',
+        governorates: ['سوهاج', 'قنا'],
+        addresses: [
+          'سوهاج: ش الجمهورية – عمارة المستشار جمال الدين فتحي – الدور الأول علوي بعد شركة أورانج',
+          'قنا: حوض 10 – أمام مسجد أبو بكر الصديق (عمارة م/ محمد البسيوني)'
+        ],
+        coordinator: 'أحمد حجازي (أحمد عبد الراضي)',
+        isTemp: false,
+        phone: '01203111904',
+        email: 'abdelradym@mekeg.org'
+      },
+      {
+        num: 14,
+        officeName: 'الأقصر',
+        governorates: ['الأقصر', 'البحر الأحمر'],
+        addresses: ['شارع التليفزيون – امتداد مستشفى الأقصر الدولي'],
+        coordinator: 'وفاء خليفة',
+        isTemp: false,
+        phone: '01285555359',
+        email: 'wkhalifa@mekeg.org'
+      },
+      {
+        num: 15,
+        officeName: 'أسوان',
+        governorates: ['أسوان'],
+        addresses: ['3 شارع أبطال التحرير المتفرع من كورنيش النيل'],
+        coordinator: 'أحمد حجازي (أحمد عبد الراضي)',
+        isTemp: true,
+        phone: '01203111904',
+        email: 'abdelradym@mekeg.org'
+      }
+    ];
+
+    // =========================================================================
+    // 3. ARABIC NORMALIZATION & CLIPBOARD HELPERS
+    // =========================================================================
+    function normalizeArabic(text) {
+      if (!text) return '';
+      return text
+        .toString()
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildWhatsAppUrl(phone, coordinator, officeName) {
+      const cleanDigits = phone.replace(/\D/g, '');
+      let intlPhone = cleanDigits;
+      if (cleanDigits.length === 11 && cleanDigits.startsWith('0')) {
+        intlPhone = '2' + cleanDigits;
+      } else if (!cleanDigits.startsWith('20')) {
+        intlPhone = '20' + cleanDigits.replace(/^0+/, '');
+      }
+      const message = `السلام عليكم أ/ ${coordinator}، أرغب في الاستفسار عن فرص التطوع في مؤسسة مصر الخير (مكتب ${officeName}).`;
+      return `https://wa.me/${intlPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-6');
+      }, 2400);
+    }
+
+    function copyTextWithFeedback(text, toastMessage, btnElement = null) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMessage);
+        if (btnElement) {
+          const originalHtml = btnElement.innerHTML;
+          const originalClasses = btnElement.className;
+          btnElement.innerHTML = `<span>تم النسخ ✓</span>`;
+          btnElement.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-600');
+          setTimeout(() => {
+            btnElement.innerHTML = originalHtml;
+            btnElement.className = originalClasses;
+          }, 1700);
+        }
+      } catch (e) {
+        showToast('تعذر النسخ، يرجى النسخ يدوياً');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // =========================================================================
+    // 4. RENDER TOP 5 QUICK-ACCESS CARDS
+    // =========================================================================
+    function renderQuickLinkCards() {
+      const grid = document.getElementById('quickLinksGrid');
+      grid.innerHTML = FINAL_QUICK_LINKS.map(card => `
+        <article class="bg-white rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 border border-slate-200/90 border-t-4 ${card.accentBorder} overflow-hidden flex flex-col justify-between">
+          <!-- High-Resolution Vector Illustration Banner -->
+          <div class="bg-gradient-to-br ${card.bannerBg} border-b border-slate-100 px-3 pt-2 pb-1 flex items-center justify-center">
+            ${card.bannerSvg}
+          </div>
+
+          <!-- Card Content & Actions -->
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3.5 text-center">
+            <div>
+              <h3 class="font-black text-slate-900 text-sm sm:text-[15px] leading-snug">
+                ${escapeHtml(card.title)}
+              </h3>
+              <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1 truncate" title="${escapeHtml(card.subtitle)}">
+                ${escapeHtml(card.subtitle)}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+              <a
+                href="${escapeHtml(card.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="col-span-3 ${card.openBtnClass} text-[11px] sm:text-xs font-extrabold py-2 px-2 rounded-xl inline-flex items-center justify-center gap-1 shadow-xs transition-all"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                <span>فتح الرابط</span>
+              </a>
+
+              <button
+                type="button"
+                onclick="copyQuickLink('${card.id}', this)"
+                class="col-span-2 bg-slate-100 hover:bg-mek-greenLight text-slate-800 hover:text-mek-green border border-slate-200 text-[11px] sm:text-xs font-extrabold py-2 px-2 rounded-xl inline-flex items-center justify-center gap-1 transition-all cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                <span>نسخ</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function copyQuickLink(cardId, btnEl) {
+      const card = FINAL_QUICK_LINKS.find(c => c.id === cardId);
+      if (!card) return;
+      copyTextWithFeedback(card.url, `تم نسخ رابط: ${card.title}`, btnEl);
+    }
+
+    // =========================================================================
+    // 5. POPULATE DROPDOWNS & FILTER STATE MANAGEMENT
+    // =========================================================================
+    const filterState = {
+      query: '',
+      gov: '',
+      office: ''
+    };
+
+    function populateFilterDropdowns() {
+      const govSelect = document.getElementById('govSelect');
+      const officeSelect = document.getElementById('officeSelect');
+
+      // Populate 15 Offices in order
+      OFFICES_DATA.forEach(office => {
+        const opt = document.createElement('option');
+        opt.value = office.officeName;
+        opt.textContent = `مكتب ${office.officeName}`;
+        officeSelect.appendChild(opt);
+      });
+
+      // Collect all 27 Governorates sorted alphabetically in Arabic
+      const allGovs = [];
+      OFFICES_DATA.forEach(office => {
+        office.governorates.forEach(gov => {
+          allGovs.push({ gov, officeName: office.officeName });
+        });
+      });
+      allGovs.sort((a, b) => a.gov.localeCompare(b.gov, 'ar'));
+
+      allGovs.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.gov;
+        opt.textContent = `${item.gov} (مكتب ${item.officeName})`;
+        govSelect.appendChild(opt);
+      });
+    }
+
+    function selectGovernorateFilter(govName) {
+      filterState.gov = govName;
+      filterState.office = '';
+      filterState.query = '';
+      document.getElementById('govSelect').value = govName;
+      document.getElementById('officeSelect').value = '';
+      document.getElementById('searchInput').value = '';
+      applyFiltersAndRender();
+    }
+
+    function resetAllFilters() {
+      filterState.query = '';
+      filterState.gov = '';
+      filterState.office = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('govSelect').value = '';
+      document.getElementById('officeSelect').value = '';
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const clearX = document.getElementById('clearInputX');
+      const statusText = document.getElementById('filterStatusText');
+
+      const hasAnyFilter = Boolean(filterState.query || filterState.gov || filterState.office);
+
+      if (filterState.query) {
+        clearX.classList.remove('hidden');
+        clearX.classList.add('flex');
+      } else {
+        clearX.classList.add('hidden');
+        clearX.classList.remove('flex');
+      }
+
+      if (hasAnyFilter) {
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('inline-flex');
+      } else {
+        resetBtn.classList.add('hidden');
+        resetBtn.classList.remove('inline-flex');
+      }
+
+      const normQuery = normalizeArabic(filterState.query);
+      const normSelectedGov = normalizeArabic(filterState.gov);
+
+      const filtered = OFFICES_DATA.filter(office => {
+        // Dropdown: Office filter
+        if (filterState.office && office.officeName !== filterState.office) {
+          return false;
+        }
+        // Dropdown: Governorate filter
+        if (filterState.gov && !office.governorates.includes(filterState.gov)) {
+          return false;
+        }
+        // Text Search filter (normalized Arabic)
+        if (normQuery) {
+          const matchOffice = normalizeArabic(office.officeName).includes(normQuery);
+          const matchGov = office.governorates.some(g => normalizeArabic(g).includes(normQuery));
+          const matchCoord = normalizeArabic(office.coordinator).includes(normQuery);
+          const matchAddr = office.addresses.some(a => normalizeArabic(a).includes(normQuery));
+          const matchPhone = office.phone.includes(normQuery);
+          return matchOffice || matchGov || matchCoord || matchAddr || matchPhone;
+        }
+        return true;
+      });
+
+      // Update descriptive status bar
+      if (filterState.gov && filtered.length === 1) {
+        statusText.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-mek-amber inline-block"></span>
+          <span class="text-slate-900">محافظة <strong class="text-mek-green">${escapeHtml(filterState.gov)}</strong> تتبع <strong class="text-mek-green">مكتب ${escapeHtml(filtered[0].officeName)}</strong> — المسؤول: <strong>أ/ ${escapeHtml(filtered[0].coordinator)}</strong></span>
+        `;
+      } else if (filterState.office && filtered.length === 1) {
+        statusText.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-mek-amber inline-block"></span>
+          <span class="text-slate-900">عرض بيانات <strong class="text-mek-green">مكتب ${escapeHtml(filtered[0].officeName)}</strong> (${filtered[0].governorates.join(' – ')})</span>
+        `;
+      } else if (normQuery) {
+        // Check if text search directly matches a specific governorate
+        const matchedGovObj = OFFICES_DATA.flatMap(o => o.governorates.map(g => ({ g, officeName: o.officeName })))
+          .find(item => normalizeArabic(item.g).includes(normQuery));
+
+        if (matchedGovObj && filtered.length === 1) {
+          statusText.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-full bg-mek-amber inline-block"></span>
+            <span class="text-slate-900">محافظة <strong class="text-mek-green">${escapeHtml(matchedGovObj.g)}</strong> تتبع <strong class="text-mek-green">مكتب ${escapeHtml(matchedGovObj.officeName)}</strong> (نتائج البحث: ${filtered.length})</span>
+          `;
+        } else {
+          statusText.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-full bg-mek-amber inline-block"></span>
+            <span class="text-slate-900">نتائج البحث: <strong class="text-mek-green">${filtered.length}</strong> من أصل <strong>15</strong> مكتباً إقليمياً</span>
+          `;
+        }
+      } else {
+        statusText.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-mek-green inline-block"></span>
+          <span>يعرض الدليل الكامل لجميع المكاتب الإقليمية المعتمدة (15 مكتباً تغطي 27 محافظة)</span>
+        `;
+      }
+
+      renderTableAndCards(filtered, normQuery, normSelectedGov);
+    }
+
+    // =========================================================================
+    // 6. RENDER BALANCED DESKTOP TABLE & MOBILE CARDS
+    // =========================================================================
+    function renderTableAndCards(filteredList, normQuery, normSelectedGov) {
+      const tbody = document.getElementById('officesTableBody');
+      const mobileContainer = document.getElementById('officesMobileCards');
+
+      if (filteredList.length === 0) {
+        const emptyState = `
+          <div class="py-14 px-4 text-center space-y-3">
+            <p class="text-slate-600 font-extrabold text-sm sm:text-base">لا توجد نتائج مطابقة لخيارات البحث أو التصفية الحالية</p>
+            <button
+              type="button"
+              onclick="resetAllFilters()"
+              class="bg-mek-green hover:bg-mek-greenDark text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl cursor-pointer transition-colors"
+            >
+              إعادة ضبط وعرض جميع المكاتب (15)
+            </button>
+          </div>
+        `;
+        tbody.innerHTML = `<tr><td colspan="6">${emptyState}</td></tr>`;
+        mobileContainer.innerHTML = emptyState;
+        return;
+      }
+
+      // Desktop Fixed-Layout Balanced Rows
+      tbody.innerHTML = filteredList.map(office => {
+        const waUrl = buildWhatsAppUrl(office.phone, office.coordinator, office.officeName);
+        const fullAddressText = office.addresses.join(' | ');
+
+        const govBadges = office.governorates.map(gov => {
+          const normGov = normalizeArabic(gov);
+          const isHighlighted =
+            (normSelectedGov && normGov === normSelectedGov) ||
+            (normQuery && normGov.includes(normQuery));
+
+          return `
+            <button
+              type="button"
+              onclick="selectGovernorateFilter('${escapeHtml(gov)}')"
+              title="اضغط لعرض مكتب محافظة ${escapeHtml(gov)}"
+              class="inline-flex items-center text-xs font-extrabold px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                isHighlighted
+                  ? 'bg-mek-amber text-slate-950 ring-2 ring-amber-300 shadow-xs'
+                  : 'bg-mek-greenLight hover:bg-emerald-100 text-mek-greenDark border border-emerald-200/80'
+              }"
+            >
+              ${escapeHtml(gov)}
+            </button>
+          `;
+        }).join('');
+
+        const addressesHtml = office.addresses.map(addr => `
+          <div class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-mek-green shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+            <span class="text-slate-700 font-semibold leading-relaxed text-[13px]">${escapeHtml(addr)}</span>
+          </div>
+        `).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors align-top">
+            
+            <!-- 1. Regional Office (15%) -->
+            <td class="py-5 px-5">
+              <div class="flex flex-col items-start gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-mek-green text-white text-xs font-black flex items-center justify-center shrink-0 shadow-xs">
+                    ${office.num}
+                  </span>
+                  <span class="font-black text-mek-green text-[15px] leading-snug">
+                    ${escapeHtml(office.officeName)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="copyFullOfficeDetails(${office.num}, this)"
+                  class="no-print inline-flex items-center justify-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/90 text-[11px] font-extrabold py-1.5 px-2.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  <span>نسخ بيانات المكتب</span>
+                </button>
+              </div>
+            </td>
+
+            <!-- 2. Affiliated Governorates (21%) -->
+            <td class="py-5 px-5">
+              <div class="flex flex-wrap gap-2">
+                ${govBadges}
+              </div>
+            </td>
+
+            <!-- 3. Official Address (28%) -->
+            <td class="py-5 px-5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="space-y-2 flex-1">
+                  ${addressesHtml}
+                </div>
+                <button
+                  type="button"
+                  onclick="copyTextWithFeedback('${escapeHtml(fullAddressText)}', 'تم نسخ عنوان مكتب ${escapeHtml(office.officeName)}', this)"
+                  title="نسخ العنوان"
+                  class="no-print shrink-0 inline-flex items-center gap-1 bg-slate-100 hover:bg-mek-greenLight text-slate-600 hover:text-mek-green border border-slate-200 text-[11px] font-bold px-2 py-1.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  <span>نسخ</span>
+                </button>
+              </div>
+            </td>
+
+            <!-- 4. Volunteer Coordinator (16%) -->
+            <td class="py-5 px-5">
+              <div class="flex flex-col items-start gap-2">
+                <span class="font-extrabold text-slate-900 text-sm leading-relaxed">
+                  ${escapeHtml(office.coordinator)}
+                </span>
+                ${office.isTemp ? `
+                  <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                    تكليف مؤقت
+                  </span>
+                ` : ''}
+              </div>
+            </td>
+
+            <!-- 5. Direct Communication Channels (20% - 3 Equal-Width Rows) -->
+            <td class="py-5 px-5 no-print">
+              <div class="flex flex-col gap-2 w-full">
+                <!-- Row 1: Full-width WhatsApp Button -->
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xs font-extrabold py-2 px-3 rounded-xl shadow-xs transition-all"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.361a9.93 9.93 0 004.843 1.25h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.815 14.262c-.246.693-1.43 1.326-1.979 1.408-.506.076-1.147.108-1.851-.116-.427-.136-.975-.317-1.678-.621-2.952-1.274-4.88-4.246-5.027-4.442-.147-.196-1.2-1.596-1.2-3.045 0-1.449.759-2.161 1.029-2.456.27-.295.589-.369.785-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.073.147.122.319.024.515-.098.196-.147.319-.294.491-.147.172-.309.384-.442.515-.147.147-.3.306-.129.601.172.295.763 1.259 1.638 2.039 1.125 1.003 2.073 1.314 2.368 1.461.295.147.467.123.639-.074.172-.196.737-.859.933-1.154.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.147.491.221.565.344.073.123.073.713-.173 1.406z"/></svg>
+                  <span>تواصل واتساب</span>
+                </a>
+
+                <!-- Row 2: Phone Number (LTR) + Call & Copy -->
+                <div class="w-full flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                  <a
+                    href="tel:${escapeHtml(office.phone)}"
+                    dir="ltr"
+                    title="اتصال مباشر"
+                    class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 hover:text-mek-green transition-colors"
+                  >
+                    <svg class="w-3.5 h-3.5 text-mek-green shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <span>${escapeHtml(office.phone)}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyTextWithFeedback('${escapeHtml(office.phone)}', 'تم نسخ رقم الهاتف', this)"
+                    class="text-[11px] font-bold bg-white hover:bg-mek-greenLight text-mek-green border border-slate-200 px-2 py-0.5 rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    نسخ
+                  </button>
+                </div>
+
+                <!-- Row 3: Email (LTR) + Mailto & Copy -->
+                <div class="w-full flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                  <a
+                    href="mailto:${escapeHtml(office.email)}"
+                    dir="ltr"
+                    title="${escapeHtml(office.email)}"
+                    class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 hover:text-mek-green truncate transition-colors min-w-0"
+                  >
+                    <svg class="w-3.5 h-3.5 text-mek-green shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="truncate">${escapeHtml(office.email)}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyTextWithFeedback('${escapeHtml(office.email)}', 'تم نسخ البريد الإلكتروني', this)"
+                    class="text-[11px] font-bold bg-white hover:bg-mek-greenLight text-mek-green border border-slate-200 px-2 py-0.5 rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    نسخ
+                  </button>
+                </div>
+              </div>
+            </td>
+
+            <!-- Print-only clean contact column -->
+            <td class="py-5 px-5 hidden print-only-block text-xs">
+              <div><strong>هاتف:</strong> <span dir="ltr">${escapeHtml(office.phone)}</span></div>
+              <div><strong>إيميل:</strong> <span dir="ltr">${escapeHtml(office.email)}</span></div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile & Tablet Comfortable Cards View (< lg)
+      mobileContainer.innerHTML = filteredList.map(office => {
+        const waUrl = buildWhatsAppUrl(office.phone, office.coordinator, office.officeName);
+        const fullAddressText = office.addresses.join(' | ');
+
+        const govBadges = office.governorates.map(gov => {
+          const normGov = normalizeArabic(gov);
+          const isHighlighted =
+            (normSelectedGov && normGov === normSelectedGov) ||
+            (normQuery && normGov.includes(normQuery));
+
+          return `
+            <button
+              type="button"
+              onclick="selectGovernorateFilter('${escapeHtml(gov)}')"
+              class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+                isHighlighted
+                  ? 'bg-mek-amber text-slate-950 ring-2 ring-amber-300'
+                  : 'bg-mek-greenLight text-mek-greenDark border border-emerald-200/80'
+              }"
+            >
+              ${escapeHtml(gov)}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 space-y-4 bg-white">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-mek-green text-white text-xs font-black flex items-center justify-center shrink-0">
+                  ${office.num}
+                </span>
+                <h3 class="font-black text-mek-green text-base sm:text-lg">مكتب ${escapeHtml(office.officeName)}</h3>
+              </div>
+              <button
+                type="button"
+                onclick="copyFullOfficeDetails(${office.num}, this)"
+                class="bg-amber-50 text-amber-900 border border-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-xl"
+              >
+                نسخ بيانات المكتب
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${govBadges}
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-slate-500 font-bold">مسؤول التطوع:</span>
+                <span class="font-black text-slate-900">${escapeHtml(office.coordinator)}</span>
+                ${office.isTemp ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold px-2 py-0.5 rounded-md">تكليف مؤقت</span>` : ''}
+              </div>
+
+              <div class="flex items-start justify-between gap-2 pt-1 border-t border-slate-200/70">
+                <div class="space-y-1.5">
+                  ${office.addresses.map(addr => `<div class="text-slate-700 font-semibold leading-relaxed">${escapeHtml(addr)}</div>`).join('')}
+                </div>
+                <button
+                  type="button"
+                  onclick="copyTextWithFeedback('${escapeHtml(fullAddressText)}', 'تم نسخ العنوان')"
+                  class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700"
+                >
+                  نسخ العنوان
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <a
+                href="${waUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-green-600 text-white text-xs sm:text-sm font-extrabold py-2.5 px-4 rounded-xl"
+              >
+                <span>تواصل واتساب مباشر</span>
+              </a>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                  <a href="tel:${escapeHtml(office.phone)}" dir="ltr" class="text-xs font-extrabold text-slate-800">
+                    ${escapeHtml(office.phone)}
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyTextWithFeedback('${escapeHtml(office.phone)}', 'تم نسخ رقم الهاتف', this)"
+                    class="text-xs font-bold text-mek-green bg-white border border-slate-200 px-2.5 py-1 rounded-lg"
+                  >
+                    نسخ
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 min-w-0">
+                  <a href="mailto:${escapeHtml(office.email)}" dir="ltr" class="text-xs font-bold text-slate-700 truncate">
+                    ${escapeHtml(office.email)}
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyTextWithFeedback('${escapeHtml(office.email)}', 'تم نسخ البريد الإلكتروني', this)"
+                    class="text-xs font-bold text-mek-green bg-white border border-slate-200 px-2.5 py-1 rounded-lg shrink-0"
+                  >
+                    نسخ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyFullOfficeDetails(officeNum, btnEl) {
+      const office = OFFICES_DATA.find(o => o.num === officeNum);
+      if (!office) return;
+      const tempLabel = office.isTemp ? ' (تكليف مؤقت)' : '';
+      const formattedText =
+`مؤسسة مصر الخير — قطاع التطوع
+🏢 مكتب: ${office.officeName} (${office.governorates.join(' – ')})
+👤 مسؤول التطوع: أ/ ${office.coordinator}${tempLabel}
+📱 الهاتف / واتساب: ${office.phone}
+✉️ البريد الإلكتروني: ${office.email}
+📍 العنوان: ${office.addresses.join(' | ')}`;
+      copyTextWithFeedback(formattedText, `تم نسخ بيانات مكتب ${office.officeName} كاملة`, btnEl);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APPLICATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuickLinkCards();
+      populateFilterDropdowns();
+      applyFiltersAndRender();
+
+      const searchInput = document.getElementById('searchInput');
+      const govSelect = document.getElementById('govSelect');
+      const officeSelect = document.getElementById('officeSelect');
+
+      searchInput.addEventListener('input', (e) => {
+        filterState.query = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      govSelect.addEventListener('change', (e) => {
+        filterState.gov = e.target.value;
+        if (filterState.gov) {
+          filterState.office = '';
+          officeSelect.value = '';
+        }
+        applyFiltersAndRender();
+      });
+
+      officeSelect.addEventListener('change', (e) => {
+        filterState.office = e.target.value;
+        if (filterState.office) {
+          filterState.gov = '';
+          govSelect.value = '';
+        }
+        applyFiltersAndRender();
+      });
+    });
+  </script>
+</body>
+</html>
