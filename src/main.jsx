@@ -4,7 +4,6 @@ import { createClient } from '@supabase/supabase-js';
 import './style.css';
 import './admin.css';
 
-import heroBanner from '../file_00000000a3688210ad35cff434db2714.png';
 import mekLogo from '../1d03d52709b8a1b620118841afb67b9e.jpeg';
 
 const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
@@ -437,7 +436,7 @@ function VolunteersDirectory({ onSwitchToRanking }) {
           white-space: nowrap;
         }
         @media print {
-          .topbar, .hero, .stats-grid, .tabs, .dalil-cards-grid, .dalil-filter-bar, .quote-band, footer, .dalil-mini-copy, .dalil-wa-link { display: none !important; }
+          .topbar, .stats-grid, .tabs, .dalil-cards-grid, .dalil-filter-bar, .quote-band, footer, .dalil-mini-copy, .dalil-wa-link { display: none !important; }
           .dalil-table { min-width: 100% !important; }
         }
       `}</style>
@@ -884,14 +883,6 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" style={{ padding: 0, overflow: 'hidden', background: 'none', minHeight: 'auto', borderRadius: 24 }}>
-          <img
-            src={heroBanner}
-            alt="كأس التميز - مكاتب مؤسسة مصر الخير التطوعية"
-            style={{ display: 'block', width: '100%', height: 'auto', objectFit: 'cover' }}
-          />
-        </section>
-
         <section className="stats-grid">
           <div className="stat-card"><span className="stat-icon green">▦</span><div><small>المكاتب المشاركة</small><strong>{loading ? '…' : offices.length}</strong></div></div>
           <div className="stat-card"><span className="stat-icon gold">✦</span><div><small>الإنجازات المعتمدة</small><strong>{loading ? '…' : approvedCount}</strong></div></div>
