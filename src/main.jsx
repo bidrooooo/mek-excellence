@@ -660,6 +660,12 @@ function App() {
     event_date: new Date().toISOString().slice(0, 10)
   });
   const [award, setAward] = useState({});
+  const [manageList, setManageList] = useState([]);
+  const [manageFilter, setManageFilter] = useState('all');
+  const [manageSearch, setManageSearch] = useState('');
+  const [manageBusy, setManageBusy] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [editForm, setEditForm] = useState(null);
 
   async function loadDashboard() {
     setLoading(true);
@@ -842,6 +848,140 @@ function App() {
     }
     setAdminBusy(false);
   }
+
+  async function loadManageList() {
+    setManageBusy(true);
+    const { data, error } = await supabase
+      .from('achievements')
+      .select('id,office_id,activity_type_id,title,description,event_date,status,submitted_at,offices(name),activity_types(name),point_entries(points)')
+      .order('event_date', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(1000);
+    if (error) setAdminError('تعذر تحميل قائمة الإنجازات: ' + error.message);
+    setManageList(
+      (data || []).map(x => ({
+        ...x,
+        totalPoints: (x.point_entries || []).reduce((s, p) => s + Number(p.points || 0), 0)
+      }))
+    );
+    setManageBusy(false);
+  }
+
+  async function logAudit(action, recordId, details) {
+    const { error } = await supabase
+      .from('audit_logs')
+      .insert({ admin_id: adminUser?.id || null, action, table_name: 'achievements', record_id: String(recordId), details });
+    if (error) console.warn('audit log failed', error);
+  }
+
+  function startEdit(x) {
+    setAdminError('');
+    setNotice('');
+    setEditing(x);
+    setEditForm({
+      office_id: String(x.office_id ?? ''),
+      activity_type_id: x.activity_type_id ? String(x.activity_type_id) : '',
+      title: x.title || '',
+      description: x.description || '',
+      event_date: x.event_date || '',
+      status: x.status,
+      points: String(x.totalPoints)
+    });
+  }
+
+  function cancelEdit() {
+    setEditing(null);
+    setEditForm(null);
+  }
+
+  async function saveEdit(e) {
+    e.preventDefault();
+    const item = editing;
+    const points = Number(editForm.points || 0);
+    if (!editForm.title.trim()) {
+      setAdminError('عنوان الإنجاز مطلوب.');
+      return;
+    }
+    if (!Number.isFinite(points) || points < 0) {
+      setAdminError('اكتب عدد نقاط صحيح.');
+      return;
+    }
+    setManageBusy(true);
+    setAdminError('');
+    setNotice('');
+    const changes = {
+      office_id: Number(editForm.office_id),
+      activity_type_id: editForm.activity_type_id ? Number(editForm.activity_type_id) : null,
+      title: editForm.title.trim(),
+      description: editForm.description.trim() || null,
+      event_date: editForm.event_date || item.event_date,
+      status: editForm.status
+    };
+    if (editForm.status !== item.status) {
+      changes.reviewed_by = editForm.status === 'pending' ? null : adminUser.id;
+      changes.reviewed_at = editForm.status === 'pending' ? null : new Date().toISOString();
+    }
+    const { data, error } = await supabase.from('achievements').update(changes).eq('id', item.id).select('id');
+    if (error || !data?.length) {
+      setAdminError('تعذر حفظ التعديل: ' + (error?.message || 'الإنجاز غير موجود أو لا توجد صلاحية.'));
+      setManageBusy(false);
+      return;
+    }
+    const delta = Math.round((points - item.totalPoints) * 100) / 100;
+    if (delta !== 0) {
+      const p = await supabase.from('point_entries').insert({
+        achievement_id: item.id,
+        points: delta,
+        entry_type: 'manual',
+        reason: 'تعديل النقاط من لوحة الإدارة',
+        created_by: adminUser.id
+      });
+      if (p.error) {
+        setAdminError('تم حفظ بيانات الإنجاز، لكن تعذر تعديل النقاط: ' + p.error.message);
+        setManageBusy(false);
+        await loadManageList();
+        return;
+      }
+    }
+    await logAudit('update', item.id, {
+      before: { office_id: item.office_id, activity_type_id: item.activity_type_id, title: item.title, description: item.description, event_date: item.event_date, status: item.status, points: item.totalPoints },
+      after: { ...changes, points }
+    });
+    setNotice('تم حفظ تعديلات الإنجاز بنجاح.');
+    cancelEdit();
+    await Promise.all([loadManageList(), loadAdminData(), loadDashboard()]);
+    setManageBusy(false);
+  }
+
+  async function deleteAchievement(x) {
+    if (!confirm(`هل أنت متأكد من حذف الإنجاز «${x.title}»؟\nسيتم حذف نقاطه (${x.totalPoints}) نهائيًا، ولا يمكن التراجع عن الحذف.`)) return;
+    setManageBusy(true);
+    setAdminError('');
+    setNotice('');
+    const { data, error } = await supabase.from('achievements').delete().eq('id', x.id).select('id');
+    if (error || !data?.length) {
+      setAdminError('تعذر حذف الإنجاز: ' + (error?.message || 'الإنجاز غير موجود أو لا توجد صلاحية.'));
+      setManageBusy(false);
+      return;
+    }
+    await logAudit('delete', x.id, {
+      office_id: x.office_id, office_name: x.offices?.name, activity_type_id: x.activity_type_id, title: x.title,
+      description: x.description, event_date: x.event_date, status: x.status, points: x.totalPoints
+    });
+    if (editing?.id === x.id) cancelEdit();
+    setNotice('تم حذف الإنجاز «' + x.title + '».');
+    await Promise.all([loadManageList(), loadAdminData(), loadDashboard()]);
+    setManageBusy(false);
+  }
+
+  const manageFiltered = useMemo(() => {
+    const q = manageSearch.trim();
+    return manageList.filter(
+      x =>
+        (manageFilter === 'all' || x.status === manageFilter) &&
+        (!q || (x.title + ' ' + (x.description || '') + ' ' + (x.offices?.name || '')).includes(q))
+    );
+  }, [manageList, manageFilter, manageSearch]);
 
   function openDirectoryTab() {
     setActiveTab('dalil');
@@ -1026,6 +1166,7 @@ function App() {
                 <div className="admin-tabs">
                   <button className={adminTab === 'new' ? 'selected' : ''} onClick={() => setAdminTab('new')}>إضافة إنجاز</button>
                   <button className={adminTab === 'review' ? 'selected' : ''} onClick={() => { setAdminTab('review'); loadAdminData(); }}>مراجعة الإنجازات ({pending.length})</button>
+                  <button className={adminTab === 'manage' ? 'selected' : ''} onClick={() => { setAdminTab('manage'); cancelEdit(); loadManageList(); }}>تعديل / حذف الإنجازات</button>
                 </div>
                 {notice && <div className="admin-success">{notice}</div>}
                 {adminError && <div className="admin-error">{adminError}</div>}
@@ -1040,6 +1181,58 @@ function App() {
                     <button className="admin-primary" disabled={adminBusy || !adminOffices.length}>{adminBusy ? 'جارٍ الحفظ...' : 'إرسال للمراجعة'}</button>
                     {!activityTypes.length && <small className="admin-hint">ملاحظة: لم تتم إضافة أنواع أنشطة في جدول activity_types حتى الآن؛ يمكنك تسجيل الإنجاز بدون تحديد النوع.</small>}
                   </form>
+                ) : adminTab === 'manage' ? (
+                  <div className="pending-list">
+                    <h3>كل الإنجازات</h3>
+                    <div className="manage-toolbar">
+                      <input value={manageSearch} onChange={e => setManageSearch(e.target.value)} placeholder="ابحث بالعنوان أو المكتب..." />
+                      <select value={manageFilter} onChange={e => setManageFilter(e.target.value)}>
+                        <option value="all">كل الحالات</option>
+                        <option value="approved">معتمد</option>
+                        <option value="pending">قيد المراجعة</option>
+                        <option value="rejected">مرفوض</option>
+                      </select>
+                    </div>
+                    {manageBusy && !manageList.length ? (
+                      <p>جارٍ تحميل البيانات...</p>
+                    ) : !manageFiltered.length ? (
+                      <div className="admin-empty">لا توجد إنجازات مطابقة.</div>
+                    ) : (
+                      manageFiltered.map(x =>
+                        editing?.id === x.id && editForm ? (
+                          <form className="pending-card edit-card" key={x.id} onSubmit={saveEdit}>
+                            <div className="pending-title"><strong>تعديل الإنجاز</strong><small>رقم {x.id}</small></div>
+                            <label>المكتب<select required value={editForm.office_id} onChange={e => setEditForm({ ...editForm, office_id: e.target.value })}><option value="">اختر المكتب</option>{adminOffices.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
+                            <label>نوع النشاط<select value={editForm.activity_type_id} onChange={e => setEditForm({ ...editForm, activity_type_id: e.target.value })}><option value="">غير محدد</option>{activityTypes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+                            <label>عنوان الإنجاز<input required maxLength="180" value={editForm.title} onChange={e => setEditForm({ ...editForm, title: e.target.value })} /></label>
+                            <label>تفاصيل الإنجاز<textarea rows="3" value={editForm.description} onChange={e => setEditForm({ ...editForm, description: e.target.value })} /></label>
+                            <div className="edit-row">
+                              <label>تاريخ التنفيذ<input type="date" value={editForm.event_date} onChange={e => setEditForm({ ...editForm, event_date: e.target.value })} /></label>
+                              <label>الحالة<select value={editForm.status} onChange={e => setEditForm({ ...editForm, status: e.target.value })}><option value="approved">معتمد</option><option value="pending">قيد المراجعة</option><option value="rejected">مرفوض</option></select></label>
+                              <label>إجمالي النقاط<input type="number" min="0" step="0.5" value={editForm.points} onChange={e => setEditForm({ ...editForm, points: e.target.value })} /></label>
+                            </div>
+                            {editForm.status !== 'approved' && Number(editForm.points) > 0 && <small className="admin-hint">النقاط لا تُحتسب في الترتيب إلا إذا كانت حالة الإنجاز «معتمد».</small>}
+                            <div className="pending-actions">
+                              <button className="admin-primary" disabled={manageBusy}>{manageBusy ? 'جارٍ الحفظ...' : 'حفظ التعديلات'}</button>
+                              <button type="button" className="admin-logout" disabled={manageBusy} onClick={cancelEdit}>إلغاء</button>
+                            </div>
+                          </form>
+                        ) : (
+                          <article className="pending-card" key={x.id}>
+                            <div className="pending-title">
+                              <strong>{x.title} <span className={'status-badge status-' + x.status}>{x.status === 'approved' ? 'معتمد' : x.status === 'pending' ? 'قيد المراجعة' : 'مرفوض'}</span></strong>
+                              <small>{x.offices?.name || 'مكتب غير محدد'} • {x.activity_types?.name || 'إنجاز تطوعي'} • {x.event_date || 'بدون تاريخ'} • {x.totalPoints.toLocaleString('en-US')} نقطة</small>
+                            </div>
+                            {x.description && <p>{x.description}</p>}
+                            <div className="pending-actions">
+                              <button className="admin-edit" disabled={manageBusy} onClick={() => startEdit(x)}>تعديل</button>
+                              <button className="admin-reject" disabled={manageBusy} onClick={() => deleteAchievement(x)}>حذف</button>
+                            </div>
+                          </article>
+                        )
+                      )
+                    )}
+                  </div>
                 ) : (
                   <div className="pending-list">
                     <h3>الإنجازات قيد المراجعة</h3>
